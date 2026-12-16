@@ -1,0 +1,17 @@
+Forked from https://github.com/ZealanL/RocketSim at c2baacb8f4b441dd8505e63c2aeb5a1679b60b02.
+
+Changes against that commit:
+
+  src/RLConst.h                         RLConst::Game: values read from the game (data/game-values.json)
+  src/Sim/MutatorConfig/MutatorConfig.* PhysicsRevision (ROCKETSIM, GAME_V1, LATEST) on MutatorConfig;
+                                        GAME_V1 uses the game's boost consumption and spawn amount
+  src/Sim/Car/CarConfig/CarConfig.h     airControlSensitivity, steeringSensitivity
+  src/Sim/CarControls.h                 airPitchSafety (keyboard)
+  src/Sim/Car/Car.h, Car.cpp            GAME_V1 dodge, air control, boost, timers, pitch safety and
+                                        steering sensitivity; CarState.timeSinceFlipEnded and
+                                        CarState.hasPitchedOrRolled
+  src/Sim/Arena/Arena.cpp               SetMutatorConfig gave cars the ball mass; now the car mass
+  CMakeLists.txt                        exports the include directory
+
+With PhysicsRevision::ROCKETSIM every change is inert: tests/test_mechanics.py compares the
+printed state of every tick with upstream over 43 scenarios.

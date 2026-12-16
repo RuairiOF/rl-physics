@@ -1,0 +1,8 @@
+tests/native/obj/
+tests/native/harness
+tests/native/harness-upstream
+__pycache__/
+*.pyc
+.DS_Store
+keys*.txt
+build/
