@@ -64,6 +64,8 @@ const settings = cleanCarSettings({ dodgeDeadzone: 0.7 });   // clamped to the g
 
 Send the controls unscaled and pass the sensitivities to the car. Dodges read the raw stick, so values scaled by sensitivity would change the dodge direction and threshold.
 
+To build on it elsewhere, copy `core/src`, `core/libsrc` and `input/rlinput.ts` and keep the commit you copied next to them. A recorded run replays exactly only with the same revision and the same three car settings (dodge deadzone, aerial and steering sensitivity), so store both with every replay. A new rule set goes in as a new revision; existing revisions never change.
+
 ## Build and test
 
 ```sh
