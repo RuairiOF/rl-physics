@@ -258,6 +258,12 @@ class Package:
         if sname in ('Color',) and size == 4: return tuple(r.b[r.p:r.p + 4])
         if sname in ('LinearColor',) and size == 16: return struct.unpack_from('<ffff', r.b, r.p)
         if sname in ('Guid',) and size == 16: return r.b[r.p:r.p + 16].hex()
+        if sname in ('Quat', 'Plane') and size == 16: return struct.unpack_from('<ffff', r.b, r.p)
+        # FMatrix is serialised natively as four rows of four floats, but this build writes each row
+        # W first (W, X, Y, Z). Returned as the usual (X, Y, Z, W) rows, translation in the last row.
+        if sname == 'Matrix' and size == 64:
+            m = struct.unpack_from('<16f', r.b, r.p)
+            return tuple(m[i + 1:i + 4] + m[i:i + 1] for i in range(0, 16, 4))
         # tagged struct (UE3 serializes most structs as tagged properties)
         sub = R(r.b, r.p)
         try:

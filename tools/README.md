@@ -18,11 +18,13 @@ Environment:
 | `findexport.py NAME FILE...` | Which packages define an export of that name. |
 | `upk_header.py PACKAGE` | Header summary. |
 | `find_key.py EXE PACKAGE [STEP]` | Finds the header key in the executable. |
+| `hitboxes.py` | Every car body's hitbox preset, read from `TAGame.upk`, `Startup.upk`, the `body_*_SF.upk` packages and `Coalesced_INT.bin`, written as JSON (`data/hitboxes.json`). |
 
 Examples:
 
     python3 extract/dump.py $RL_GAME_DIR/TAGame/CookedPCConsole/TAGame.upk Archetypes.CarComponents.CarComponent_Dodge
     python3 extract/ue3script.py $RL_GAME_DIR/TAGame/CookedPCConsole/TAGame.upk '^Car_TA\.HasDodgeInput$'
+    python3 extract/hitboxes.py > ../data/hitboxes.json
 
 ## re
 

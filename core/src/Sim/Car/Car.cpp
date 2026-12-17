@@ -238,9 +238,33 @@ void Car::_FinishPhysicsTick(const MutatorConfig& mutatorConfig) {
 	_internalState.tickCountSinceUpdate++;
 }
 
+btVector3 Car::_CalcLocalInertia(float mass, PhysicsRevision revision) const {
+	btVector3 inertia(0, 0, 0);
+	if (revision >= PhysicsRevision::GAME_V2) {
+		// The game takes it from the compound shape (btCompoundShape::calculateLocalInertia, 0x14028a430)
+		_compoundShape.calculateLocalInertia(mass, inertia);
+	} else {
+		_childHitboxShape.calculateLocalInertia(mass, inertia);
+	}
+	return inertia;
+}
+
 void Car::_BulletSetup(GameMode gameMode, btDynamicsWorld* bulletWorld, const MutatorConfig& mutatorConfig) {
+	// GAME_V2: the game's own numbers for the seven preset hitbox types
+	if (mutatorConfig.revision >= PhysicsRevision::GAME_V2)
+		ApplyGameHitbox(config);
+
 	// Set up rigidbody and collision shapes
 	_childHitboxShape = btBoxShape((config.hitboxSize * UU_TO_BT) / 2);
+	if (mutatorConfig.revision >= PhysicsRevision::GAME_V2) {
+		// The game's btBoxShape constructor (0x140281de0) sets the safe margin first and then takes it
+		// off the half extents, so the box's outer size is the full hitbox size. Bullet 3.24 takes the
+		// default 0.04 off before it lowers the margin, which leaves the box up to 0.81 uu smaller on
+		// each axis (the Plank). ROCKETSIM and GAME_V1 keep that.
+		btVector3 halfExtents = (config.hitboxSize * UU_TO_BT) / 2;
+		btScalar margin = _childHitboxShape.getMargin();
+		_childHitboxShape.setImplicitShapeDimensions(halfExtents - btVector3(margin, margin, margin));
+	}
 	_compoundShape = btCompoundShape(false, 1);
 
 	btTransform hitboxOffsetTransform = btTransform();
@@ -248,8 +272,7 @@ void Car::_BulletSetup(GameMode gameMode, btDynamicsWorld* bulletWorld, const Mu
 	hitboxOffsetTransform.setOrigin(config.hitboxPosOffset * UU_TO_BT);
 	_compoundShape.addChildShape(hitboxOffsetTransform, &_childHitboxShape);
 
-	btVector3 localInertia(0, 0, 0);
-	_childHitboxShape.calculateLocalInertia(RLConst::CAR_MASS_BT, localInertia);
+	btVector3 localInertia = _CalcLocalInertia(RLConst::CAR_MASS_BT, mutatorConfig.revision);
 
 	btRigidBody::btRigidBodyConstructionInfo rbInfo
 		= btRigidBody::btRigidBodyConstructionInfo(RLConst::CAR_MASS_BT, NULL, &_compoundShape, localInertia);

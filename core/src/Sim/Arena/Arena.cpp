@@ -34,8 +34,7 @@ void Arena::SetMutatorConfig(const MutatorConfig& mutatorConfig) {
 
 	if (carMassChanged) {
 		for (Car* car : _cars) {
-			btVector3 newCarInertia;
-			car->_childHitboxShape.calculateLocalInertia(mutatorConfig.carMass, newCarInertia);
+			btVector3 newCarInertia = car->_CalcLocalInertia(mutatorConfig.carMass, mutatorConfig.revision);
 			car->_rigidBody.setMassProps(mutatorConfig.carMass, newCarInertia); // upstream passed ballMass here
 		}
 	}
@@ -650,6 +649,11 @@ Arena* Arena::Clone(bool copyCallbacks) {
 		newArena->_goalScoreCallback = this->_goalScoreCallback;
 		newArena->_carBumpCallback = this->_carBumpCallback;
 	}
+
+	// Clone has never copied the mutator config, and ROCKETSIM and GAME_V1 keep that. GAME_V2 builds
+	// the car shapes from the revision, so its clones need it before the cars are added.
+	if (this->_mutatorConfig.revision >= PhysicsRevision::GAME_V2)
+		newArena->SetMutatorConfig(this->_mutatorConfig);
 
 	newArena->ball->SetState(this->ball->GetState());
 	newArena->ball->_velocityImpulseCache = this->ball->_velocityImpulseCache;

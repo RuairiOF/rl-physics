@@ -22,6 +22,12 @@ enum class PhysicsRevision : byte {
 	// plus steering and aerial sensitivity (see docs/findings.md)
 	GAME_V1 = 1,
 
+	// GAME_V1 plus the game's own hitbox, wheel and suspension numbers for the seven preset types
+	// (CAR_CONFIG_GAME_*), with the box built in the game's margin order and the inertia taken from
+	// the compound shape, as the game does. Cars built from a RocketSim preset are switched to the
+	// game's numbers when they are added, so set this revision before adding cars. Not LATEST yet.
+	GAME_V2 = 2,
+
 	LATEST = GAME_V1
 };
 

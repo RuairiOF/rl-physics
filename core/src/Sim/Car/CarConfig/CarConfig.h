@@ -55,4 +55,17 @@ name.airControlSensitivity, name.steeringSensitivity \
 const extern CarConfig
 	CAR_CONFIG_OCTANE, CAR_CONFIG_DOMINUS, CAR_CONFIG_PLANK, CAR_CONFIG_BREAKOUT, CAR_CONFIG_HYBRID, CAR_CONFIG_MERC, CAR_CONFIG_PSYCLOPS;
 
+// The same seven types with Rocket League's own numbers (build ++Prime+Update61-CL-537469).
+// PhysicsRevision::GAME_V2 uses these; see docs/findings.md, "Hitboxes", and data/hitboxes.json.
+// The Batmobile (2016) has its own physics asset, but its box is the Plank's and its wheels are
+// within 0.0001 uu of the Plank's.
+const extern CarConfig
+	CAR_CONFIG_GAME_OCTANE, CAR_CONFIG_GAME_DOMINUS, CAR_CONFIG_GAME_PLANK, CAR_CONFIG_GAME_BREAKOUT,
+	CAR_CONFIG_GAME_HYBRID, CAR_CONFIG_GAME_MERC, CAR_CONFIG_GAME_PSYCLOPS;
+
+// If the config's hitbox, wheels and suspension are exactly one of the RocketSim presets above,
+// swaps in the game's values for that type and returns true. The player settings are kept.
+// Any other config, including one that already holds the game's values, is left as it is.
+bool ApplyGameHitbox(CarConfig& config);
+
 RS_NS_END

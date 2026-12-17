@@ -1,6 +1,7 @@
 tests/native/obj/
 tests/native/harness
 tests/native/harness-upstream
+tests/native/harness-baseline
 __pycache__/
 *.pyc
 .DS_Store

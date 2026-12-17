@@ -1,16 +1,19 @@
 """Checks each rule taken from the game's code against the native harness.
 
     make -C tests/native harness                      # required
-    make -C tests/native upstream RS=../RocketSim     # optional, enables the bit-for-bit check
+    make -C tests/native upstream RS=../RocketSim     # optional, enables the bit-for-bit check with upstream
+    make -C tests/native baseline                     # optional, enables the check that older revisions are unchanged
     python3 tests/test_mechanics.py
 
 Times are in ticks (120 Hz). The harness prints the state before each tick's controls.
 """
-import csv, io, math, os, subprocess, sys, glob
+import csv, io, json, math, os, struct, subprocess, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HARNESS = os.path.join(HERE, 'native', 'harness')
 UPSTREAM = os.path.join(HERE, 'native', 'harness-upstream')
+BASELINE = os.path.join(HERE, 'native', 'harness-baseline')
+HITBOXES = os.path.join(HERE, '..', 'data', 'hitboxes.json')
 sys.path.insert(0, os.path.join(HERE, 'scenarios'))
 import gen  # noqa: E402
 
@@ -22,8 +25,8 @@ def run(lines, harness=HARNESS):
     return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(io.StringIO(out))]
 
 
-def scenario(state, controls, revision=1, **settings):
-    lines = [f'revision {revision}', 'preset 0', 'ground 1']
+def scenario(state, controls, revision=1, preset=0, **settings):
+    lines = [f'revision {revision}', f'preset {preset}', 'ground 1']
     for k, v in settings.items():
         lines.append(f'{k} {v}')
     lines += ['carpos %g %g %g' % state['pos'], 'carvel %g %g %g' % state['vel'], 'carang %g %g %g' % state['angvel'],
@@ -163,6 +166,101 @@ check('  released once, W pitches again', abs(r[40]['wy']) > 1, f"wy {r[40]['wy'
 fl = seq((3, c(throttle=1, pitch=-1, jump=1)), (8, c(throttle=1, pitch=-1)), (1, c(throttle=1, pitch=-1, jump=1)), (20, c(throttle=1, pitch=-1)))
 r = run(scenario(gen.GROUND, kb(fl)))
 check('  a dodge with W held is still a front flip', r[20]['isFlipping'] == 1 and abs(r[20]['wy']) > 5, f"wy {r[20]['wy']:.2f}")
+
+# 15. Hitboxes. Revisions 0 and 1 build RocketSim's table; revision 2 builds the game's (data/hitboxes.json),
+#     and hands Bullet the same numbers the game's own code does.
+def f32(x):
+    return struct.unpack('<f', struct.pack('<f', x))[0]
+
+
+def ulps(a, b):
+    ia, ib = (struct.unpack('<i', struct.pack('<f', v))[0] for v in (a, b))
+    return abs(ia - ib)
+
+
+def dump(preset, revision, clone=0):
+    inp = f'revision {revision}\npreset {preset}\nground 1\ndump 1\nclone {clone}\n'
+    out = subprocess.run([HARNESS], input=inp, capture_output=True, text=True, check=True).stdout
+    d = {}
+    for line in out.splitlines():
+        k, *v = line.split()
+        if k == 'btWheel':
+            d.setdefault('wheels', []).append([float.fromhex(x) for x in v[1:]])
+        elif k == 'threeWheels':
+            d[k] = int(v[0])
+        else:
+            d[k] = [float.fromhex(x) for x in v]
+    return d
+
+
+def config_of(d):
+    return dict(hitboxSize=d['hitboxSize'], hitboxPosOffset=d['hitboxPosOffset'],
+                frontWheels=dict(wheelRadius=d['frontWheels'][0], suspensionRestLength=d['frontWheels'][1], connectionPointOffset=d['frontWheels'][2:]),
+                backWheels=dict(wheelRadius=d['backWheels'][0], suspensionRestLength=d['backWheels'][1], connectionPointOffset=d['backWheels'][2:]))
+
+
+def flat(c):
+    return c['hitboxSize'] + c['hitboxPosOffset'] + [c[w][k] if k != 'connectionPointOffset' else x
+                                                    for w in ('frontWheels', 'backWheels') for k in ('wheelRadius', 'suspensionRestLength', 'connectionPointOffset')
+                                                    for x in (c[w][k] if k == 'connectionPointOffset' else [None])]
+
+
+HB = json.load(open(HITBOXES))
+bad_rs, bad_cfg, bad_bt, worst_rest, bad_box, bad_clone = [], [], [], 0, [], []
+for i, t in enumerate(HB['types']):
+    for rev in (0, 1):
+        d = dump(i, rev)
+        if flat(config_of(d)) != flat(t['rocketsim']) or d['threeWheels'] != t['threeWheels']:
+            bad_rs.append(f"{t['type']} r{rev}")
+        outer = [2 * (a + d['btMargin'][0]) / 0.02 for a in d['btImplicit']]
+        if max(abs(a - b) for a, b in zip(outer, t['rocketsim']['bulletOuterSize'])) > 1e-4:
+            bad_box.append(f"{t['type']} r{rev}")
+    d = dump(i, 2)
+    if dump(i, 2, clone=1) != d:
+        bad_clone.append(t['type'])
+    g, b = config_of(d), t['bullet']
+    if max(ulps(x, y) for x, y in zip(flat(g), flat(t['simulation']))) > 1 or d['threeWheels'] != t['threeWheels']:
+        bad_cfg.append(t['type'])
+    exact = d['btImplicit'] == b['implicitHalfExtents'] and d['btMargin'][0] == b['margin'] and d['btChildOrigin'] == b['childOffset']
+    for n, w in enumerate(d['wheels']):
+        e = b['frontWheels'] if n < 2 else b['backWheels']
+        conn = [e['connectionPoint'][0], e['connectionPoint'][1] * (-1 if n % 2 else 1), e['connectionPoint'][2]]
+        exact = exact and w[0:3] == conn and w[4] == e['radius']
+        worst_rest = max(worst_rest, ulps(w[3], e['restLength']))
+    inv = [1 / x for x in b['localInertia']]
+    exact = exact and max(abs(a - c) / c for a, c in zip(d['btInvInertia'], inv)) < 1e-5
+    if not exact:
+        bad_bt.append(t['type'])
+check('revisions 0 and 1 use RocketSim\'s hitbox table, all seven types', not bad_rs, ', '.join(bad_rs))
+check('  and RocketSim\'s collision box is short by Bullet 3.24\'s margin order', not bad_box, ', '.join(bad_box))
+check('revision 2 uses the game\'s hitbox values, all seven types', not bad_cfg, ', '.join(bad_cfg))
+check('  and hands Bullet the game\'s box, margin, offset, wheels and inertia', not bad_bt and worst_rest <= 1,
+      ', '.join(bad_bt + [f'rest lengths within {worst_rest} float step']))
+check('  and a clone of the arena builds the same cars', not bad_clone, ', '.join(bad_clone))
+
+# 16. The new numbers reach the simulation: a Dominus dodge turns differently with the game's box and inertia
+st, ctl = gen.S['dodge_forward_rest']
+a = run(scenario(st, ctl, 1, preset=1))
+b = run(scenario(st, ctl, 2, preset=1))
+dw = max(abs(x[k] - y[k]) for x, y in zip(a, b) for k in ('wx', 'wy', 'wz'))
+check('revision 2 simulates with the game\'s hitbox', dw > 1e-3, f'largest angular velocity difference {dw:.4f} rad/s')
+
+# 17. The older revisions are unchanged: every scenario, every RocketSim preset, revisions 0 and 1,
+#     bit for bit against the harness built from the commit before GAME_V2 (make -C tests/native baseline)
+if os.path.exists(BASELINE):
+    bad = []
+    for name in gen.S:
+        st, ctl = gen.S[name]
+        for preset in range(6):
+            for rev in (0, 1):
+                inp = '\n'.join(scenario(st, ctl, rev, preset)) + '\n'
+                x = subprocess.run([HARNESS], input=inp, capture_output=True, text=True).stdout
+                y = subprocess.run([BASELINE], input=inp, capture_output=True, text=True).stdout
+                if x != y:
+                    bad.append(f'{name}/{preset}/r{rev}')
+    check(f'ROCKETSIM and GAME_V1 unchanged on {len(gen.S)} scenarios x 6 presets', not bad, ', '.join(bad[:8]))
+else:
+    print('skip  unchanged-revision comparison (make -C tests/native baseline)')
 
 print()
 print('all passed' if not failures else f'{len(failures)} failed: ' + ', '.join(failures))

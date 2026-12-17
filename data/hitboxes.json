@@ -1,0 +1,2903 @@
+{
+ "build": "++Prime+Update61-CL-537469",
+ "about": "Car hitboxes read from the game files. Sizes and positions in uu; \"bullet\" values in Bullet units (0.02 uu). docs/findings.md, \"Hitboxes\", explains each step.",
+ "formula": {
+  "hitboxSize": "box X, Y, Z + 2.5 (InstanceNovodexGeom pads each half extent by 0.025 PhysX units = 1.25 uu, 0x140978e5a)",
+  "hitboxPosOffset": "the box TM translation",
+  "connectionPointOffset": "LocalRestPosition X and Y, Z = box centre Z (UWheel_TA::Init, 0x140ed1d20)",
+  "suspensionRestLength": "box centre Z - LocalRestPosition Z + 12; Bullet rest length = (box centre Z - rest Z) x 0.02",
+  "wheelRadius": "the axle WheelRadius",
+  "boxMargin": "min(0.04, 0.1 x smallest half extent), set before the implicit half extents (btBoxShape, 0x140281de0)",
+  "localInertia": "mass / 12 x (b^2 + c^2) of the outer box (btCompoundShape::calculateLocalInertia, 0x14028a430), mass 180"
+ },
+ "types": [
+  {
+   "type": "Octane",
+   "preset": "HandlingPresets.Presets.Octane",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_Octane",
+   "bodySetup": "HandlingPresets.Physics.Physics_Octane.RB_BodySetup_1",
+   "rocketsimConfig": "CAR_CONFIG_OCTANE",
+   "gameConfig": "CAR_CONFIG_GAME_OCTANE",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     118.00737762451172,
+     84.19940948486328,
+     36.15907287597656
+    ],
+    "boxOffset": [
+     13.875659942626953,
+     0.0,
+     20.754987716674805
+    ],
+    "front": {
+     "radius": 12.5,
+     "rest": [
+      51.25,
+      25.899999618530273,
+      -6.0
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "LocalRestPosition",
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 15.0,
+     "rest": [
+      -33.75,
+      29.5,
+      -4.300000190734863
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     120.50737762451172,
+     86.69940948486328,
+     38.65907287597656
+    ],
+    "hitboxPosOffset": [
+     13.875659942626953,
+     0.0,
+     20.754987716674805
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 38.75498962402344,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      20.754987716674805
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 37.054988861083984,
+     "connectionPointOffset": [
+      -33.75,
+      29.5,
+      20.754987716674805
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.2050737142562866,
+     0.8669940233230591,
+     0.38659071922302246
+    ],
+    "implicitHalfExtents": [
+     1.1664146184921265,
+     0.8283349275588989,
+     0.3479316532611847
+    ],
+    "margin": 0.038659073412418365,
+    "outerSize": [
+     120.507371,
+     86.699402,
+     38.659072
+    ],
+    "childOffset": [
+     0.27751320600509644,
+     0.0,
+     0.41509974002838135
+    ],
+    "frontWheels": {
+     "radius": 0.25,
+     "restLength": 0.5350997447967529,
+     "connectionPoint": [
+      1.024999976158142,
+      0.5180000066757202,
+      0.41509974002838135
+     ]
+    },
+    "backWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.5010997653007507,
+     "connectionPoint": [
+      -0.675000011920929,
+      0.5899999737739563,
+      0.41509974002838135
+     ]
+    },
+    "localInertia": [
+     54.067861,
+     96.099302,
+     132.232878
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     120.50700378417969,
+     86.69940185546875,
+     38.65909957885742
+    ],
+    "hitboxPosOffset": [
+     13.875699996948242,
+     0.0,
+     20.7549991607666
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 38.755001068115234,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      20.7549991607666
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 37.05500030517578,
+     "connectionPointOffset": [
+      -33.75,
+      29.5,
+      20.7549991607666
+     ]
+    },
+    "bulletOuterSize": [
+     120.372915,
+     86.56531,
+     38.525009
+    ],
+    "localInertia": [
+     53.866375,
+     95.84289,
+     131.89915
+    ]
+   },
+   "differences": [
+    {
+     "field": "collisionBox.x",
+     "game": 120.507371,
+     "rocketsim": 120.372915,
+     "difference": -0.134456
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 86.699402,
+     "rocketsim": 86.56531,
+     "difference": -0.134092
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 38.659072,
+     "rocketsim": 38.525009,
+     "difference": -0.134063
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_amber",
+     "name": "007's Aston Martin DB5"
+    },
+    {
+     "asset": "Body_Backfire",
+     "name": "Backfire"
+    },
+    {
+     "asset": "body_bober_T1",
+     "name": "BMW 1 Series"
+    },
+    {
+     "asset": "body_bober_t2",
+     "name": "BMW 1 Series RLE"
+    },
+    {
+     "asset": "body_bone",
+     "name": "Bone Shaker{TM}"
+    },
+    {
+     "asset": "body_jekyll",
+     "name": "Corlay"
+    },
+    {
+     "asset": "body_ramen",
+     "name": "Dingo"
+    },
+    {
+     "asset": "body_daggy",
+     "name": "Fast 4WD"
+    },
+    {
+     "asset": "body_grain",
+     "name": "Fennec"
+    },
+    {
+     "asset": "body_zrf",
+     "name": "Fennec ZR-F"
+    },
+    {
+     "asset": "body_drof",
+     "name": "Ford F-150 RLE"
+    },
+    {
+     "asset": "body_elm",
+     "name": "Ford Mustang Mach-E RLE"
+    },
+    {
+     "asset": "Body_Spark",
+     "name": "Gizmo"
+    },
+    {
+     "asset": "Body_WastelandTruck",
+     "name": "Grog"
+    },
+    {
+     "asset": "body_lemonade",
+     "name": "Harbinger"
+    },
+    {
+     "asset": "Body_Lemonade_Tier3",
+     "name": "Harbinger GXT"
+    },
+    {
+     "asset": "body_hic_t1",
+     "name": "Honda Civic Type R"
+    },
+    {
+     "asset": "body_hic_t2",
+     "name": "Honda Civic Type R-LE"
+    },
+    {
+     "asset": "body_tomahawk",
+     "name": "Jackal"
+    },
+    {
+     "asset": "body_maple",
+     "name": "Jurassic Jeep® Wrangler"
+    },
+    {
+     "asset": "Body_Marauder",
+     "name": "Marauder"
+    },
+    {
+     "asset": "body_melon_tier_01",
+     "name": "Mudcat"
+    },
+    {
+     "asset": "body_melon_tier_02",
+     "name": "Mudcat G1"
+    },
+    {
+     "asset": "body_melon_tier_03",
+     "name": "Mudcat GXT"
+    },
+    {
+     "asset": "Body_Octane",
+     "name": "Octane"
+    },
+    {
+     "asset": "Body_O2",
+     "name": "Octane ZSR"
+    },
+    {
+     "asset": "body_rattrap",
+     "name": "Outlaw"
+    },
+    {
+     "asset": "body_rattrap_tier2",
+     "name": "Outlaw GXT"
+    },
+    {
+     "asset": "body_lionsmane",
+     "name": "Patty Wagon"
+    },
+    {
+     "asset": "Body_Number6",
+     "name": "Proteus"
+    },
+    {
+     "asset": "Body_Rhino",
+     "name": "Road Hog"
+    },
+    {
+     "asset": "Body_Rhino2",
+     "name": "Road Hog XL"
+    },
+    {
+     "asset": "body_ryzarevt1",
+     "name": "Ryza Trophy"
+    },
+    {
+     "asset": "Body_Scarab",
+     "name": "Scarab"
+    },
+    {
+     "asset": "body_zaku_t1",
+     "name": "Shokunin"
+    },
+    {
+     "asset": "body_zaku_t2",
+     "name": "Shokunin GXT"
+    },
+    {
+     "asset": "Body_Import",
+     "name": "Takumi"
+    },
+    {
+     "asset": "body_takumi_ii",
+     "name": "Takumi RX-T"
+    },
+    {
+     "asset": "body_berry",
+     "name": "The Dark Knight's Tumbler"
+    },
+    {
+     "asset": "body_cannonboy",
+     "name": "Triton"
+    },
+    {
+     "asset": "body_twinzer",
+     "name": "Twinzer"
+    },
+    {
+     "asset": "body_cobaltdagger",
+     "name": "Volkswagen Golf GTI Edition 50"
+    },
+    {
+     "asset": "body_dub_t1",
+     "name": "Volkswagen Golf II GTI"
+    },
+    {
+     "asset": "body_dub_t2",
+     "name": "Volkswagen Golf II GTI RLE"
+    },
+    {
+     "asset": "body_gilliam",
+     "name": "Vulcan"
+    },
+    {
+     "asset": "body_ruckus",
+     "name": "Xentari"
+    },
+    {
+     "asset": "Body_Zippy",
+     "name": "Zippy"
+    },
+    {
+     "asset": "Body_Octane_Dev",
+     "name": null
+    }
+   ]
+  },
+  {
+   "type": "Dominus",
+   "preset": "HandlingPresets.Presets.MuscleCar",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_MuscleCar",
+   "bodySetup": "HandlingPresets.Physics.Physics_MuscleCar.RB_BodySetup_0",
+   "rocketsimConfig": "CAR_CONFIG_DOMINUS",
+   "gameConfig": "CAR_CONFIG_GAME_DOMINUS",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     127.9267807006836,
+     83.27995300292969,
+     31.299999237060547
+    ],
+    "boxOffset": [
+     9.0,
+     0.0,
+     15.75
+    ],
+    "front": {
+     "radius": 12.0,
+     "rest": [
+      50.29999923706055,
+      31.100000381469727,
+      -6.199999809265137
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 13.5,
+     "rest": [
+      -34.75,
+      33.0,
+      -6.099999904632568
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     130.42678833007812,
+     85.77995300292969,
+     33.79999923706055
+    ],
+    "hitboxPosOffset": [
+     9.0,
+     0.0,
+     15.75
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.0,
+     "suspensionRestLength": 33.95000076293945,
+     "connectionPointOffset": [
+      50.29999923706055,
+      31.100000381469727,
+      15.75
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 13.5,
+     "suspensionRestLength": 33.849998474121094,
+     "connectionPointOffset": [
+      -34.75,
+      33.0,
+      15.75
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.3042676448822021,
+     0.8577994108200073,
+     0.33799999952316284
+    ],
+    "implicitHalfExtents": [
+     1.2704676389694214,
+     0.8239994049072266,
+     0.3041999936103821
+    ],
+    "margin": 0.03380000218749046,
+    "outerSize": [
+     130.426764,
+     85.779941,
+     33.8
+    ],
+    "childOffset": [
+     0.17999999225139618,
+     0.0,
+     0.3149999976158142
+    ],
+    "frontWheels": {
+     "radius": 0.23999999463558197,
+     "restLength": 0.4390000104904175,
+     "connectionPoint": [
+      1.0059999227523804,
+      0.621999979019165,
+      0.3149999976158142
+     ]
+    },
+    "backWheels": {
+     "radius": 0.26999998092651367,
+     "restLength": 0.43700000643730164,
+     "connectionPoint": [
+      -0.6949999928474426,
+      0.6599999666213989,
+      0.3149999976158142
+     ]
+    },
+    "localInertia": [
+     51.00383,
+     108.921485,
+     146.216035
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     130.427001953125,
+     85.77989959716797,
+     33.79999923706055
+    ],
+    "hitboxPosOffset": [
+     9.0,
+     0.0,
+     15.75
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.0,
+     "suspensionRestLength": 33.95000076293945,
+     "connectionPointOffset": [
+      50.29999923706055,
+      31.100000381469727,
+      15.75
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 13.5,
+     "suspensionRestLength": 33.849998474121094,
+     "connectionPointOffset": [
+      -34.75,
+      33.0,
+      15.75
+     ]
+    },
+    "bulletOuterSize": [
+     129.807007,
+     85.159898,
+     33.180001
+    ],
+    "localInertia": [
+     50.118724,
+     107.70463,
+     144.612404
+    ]
+   },
+   "differences": [
+    {
+     "field": "collisionBox.x",
+     "game": 130.426764,
+     "rocketsim": 129.807007,
+     "difference": -0.619757
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 85.779941,
+     "rocketsim": 85.159898,
+     "difference": -0.620043
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 33.8,
+     "rocketsim": 33.180001,
+     "difference": -0.619999
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_quartz",
+     "name": "007's Aston Martin DBS"
+    },
+    {
+     "asset": "body_heaven",
+     "name": "007's Aston Martin Valhalla"
+    },
+    {
+     "asset": "body_odb",
+     "name": "Admiral"
+    },
+    {
+     "asset": "Body_Aftershock",
+     "name": "Aftershock"
+    },
+    {
+     "asset": "Body_GreyCar",
+     "name": "Back To The Future Time Machine"
+    },
+    {
+     "asset": "body_eggplant",
+     "name": "Batmobile (1989)"
+    },
+    {
+     "asset": "body_tomb",
+     "name": "Batmobile (2022)"
+    },
+    {
+     "asset": "body_Stubbyhog",
+     "name": "BMW M2 Racing"
+    },
+    {
+     "asset": "body_sixty",
+     "name": "BMW M240i"
+    },
+    {
+     "asset": "body_chrisp",
+     "name": "BMW M3 (E30)"
+    },
+    {
+     "asset": "body_topple",
+     "name": "BMW M4 GT3 EVO"
+    },
+    {
+     "asset": "body_trap",
+     "name": "Bumblebee"
+    },
+    {
+     "asset": "body_cutie",
+     "name": "Chevrolet Corvette Stingray"
+    },
+    {
+     "asset": "body_durian_tier1",
+     "name": "Chikara"
+    },
+    {
+     "asset": "body_durian_tier2",
+     "name": "Chikara G1"
+    },
+    {
+     "asset": "body_durian_tier3",
+     "name": "Chikara GXT"
+    },
+    {
+     "asset": "body_carrot",
+     "name": "Diestro"
+    },
+    {
+     "asset": "body_edison",
+     "name": "Dodge Charger Daytona Scat Pack"
+    },
+    {
+     "asset": "Body_MuscleCar",
+     "name": "Dominus"
+    },
+    {
+     "asset": "Body_MuscleCar2",
+     "name": "Dominus GT"
+    },
+    {
+     "asset": "body_neonmarmot",
+     "name": "Dominus GT 76"
+    },
+    {
+     "asset": "body_musclecar_SE_Glow",
+     "name": "Dominus: Neon"
+    },
+    {
+     "asset": "body_slime",
+     "name": "Ecto-1"
+    },
+    {
+     "asset": "body_Challah",
+     "name": "Fast & Furious Dodge Charger"
+    },
+    {
+     "asset": "body_claw",
+     "name": "Fast & Furious Dodge Charger SRT Hellcat"
+    },
+    {
+     "asset": "body_rafael",
+     "name": "Ferrari 296 GTB"
+    },
+    {
+     "asset": "body_alokin",
+     "name": "Ford Mustang GTD"
+    },
+    {
+     "asset": "body_msg",
+     "name": "Ford Mustang Shelby GT350R RLE"
+    },
+    {
+     "asset": "body_magnet",
+     "name": "Ford Mustang Shelby GT500"
+    },
+    {
+     "asset": "body_doggy",
+     "name": "Gazella GT"
+    },
+    {
+     "asset": "body_mango_tier1",
+     "name": "Guardian"
+    },
+    {
+     "asset": "body_mango_tier2",
+     "name": "Guardian G1"
+    },
+    {
+     "asset": "body_mango_tier3",
+     "name": "Guardian GXT"
+    },
+    {
+     "asset": "body_sprinkle",
+     "name": "Homer's Car"
+    },
+    {
+     "asset": "Body_Torment",
+     "name": "Hotshot"
+    },
+    {
+     "asset": "body_charged",
+     "name": "Ice Charger"
+    },
+    {
+     "asset": "body_Multigrain",
+     "name": "Imperator DT5"
+    },
+    {
+     "asset": "body_feline",
+     "name": "K.I.T.T."
+    },
+    {
+     "asset": "body_rage",
+     "name": "Lamborghini Countach LPI 800-4"
+    },
+    {
+     "asset": "body_oblong",
+     "name": "Lamborghini Huracán STO"
+    },
+    {
+     "asset": "body_ivorycascade",
+     "name": "Lamborghini Temerario GT3"
+    },
+    {
+     "asset": "body_pixie",
+     "name": "Lightning McQueen"
+    },
+    {
+     "asset": "body_moonflax_sportscar",
+     "name": "Lockjaw"
+    },
+    {
+     "asset": "body_lux",
+     "name": "Maestro"
+    },
+    {
+     "asset": "body_hydet1",
+     "name": "Magnifique"
+    },
+    {
+     "asset": "body_hydet2",
+     "name": "Magnifique GXT"
+    },
+    {
+     "asset": "body_Maser",
+     "name": "Mamba"
+    },
+    {
+     "asset": "Body_NeoCar",
+     "name": "Masamune"
+    },
+    {
+     "asset": "body_neocar_xbb",
+     "name": "Masamune"
+    },
+    {
+     "asset": "body_superomega",
+     "name": "Maven"
+    },
+    {
+     "asset": "Body_Rye_Tier1",
+     "name": "Maverick"
+    },
+    {
+     "asset": "Body_Rye_Tier2",
+     "name": "Maverick G1"
+    },
+    {
+     "asset": "Body_Rye_Tier3",
+     "name": "Maverick GXT"
+    },
+    {
+     "asset": "body_ron",
+     "name": "McLaren 570S"
+    },
+    {
+     "asset": "body_arrow",
+     "name": "McLaren P1"
+    },
+    {
+     "asset": "body_macht",
+     "name": "Mercedes-AMG GT 63 S"
+    },
+    {
+     "asset": "body_econ",
+     "name": "Mercedes-Benz CLA"
+    },
+    {
+     "asset": "body_diggy",
+     "name": "MR11"
+    },
+    {
+     "asset": "body_oramac",
+     "name": "NASCAR Chevrolet Camaro"
+    },
+    {
+     "asset": "body_droftwo",
+     "name": "NASCAR Ford Mustang"
+    },
+    {
+     "asset": "body_scar_b",
+     "name": "NASCAR Next Gen Chevrolet Camaro"
+    },
+    {
+     "asset": "body_scar_a",
+     "name": "NASCAR Next Gen Ford Mustang"
+    },
+    {
+     "asset": "body_scar_c",
+     "name": "NASCAR Next Gen Toyota Camry"
+    },
+    {
+     "asset": "body_atoyot",
+     "name": "NASCAR Toyota Camry"
+    },
+    {
+     "asset": "body_zmoney",
+     "name": "Nemesis"
+    },
+    {
+     "asset": "body_zedthirty",
+     "name": "Nissan 350Z"
+    },
+    {
+     "asset": "body_akuma_t1",
+     "name": "Nissan Fairlady Z"
+    },
+    {
+     "asset": "body_akuma_t2",
+     "name": "Nissan Fairlady Z RLE"
+    },
+    {
+     "asset": "body_sassy",
+     "name": "Nissan Z Performance"
+    },
+    {
+     "asset": "body_shark",
+     "name": "Peregrine TT"
+    },
+    {
+     "asset": "body_jam",
+     "name": "Porsche 911 GT3 RS"
+    },
+    {
+     "asset": "body_butter_t1",
+     "name": "Porsche 911 Turbo"
+    },
+    {
+     "asset": "body_butter_t2",
+     "name": "Porsche 911 Turbo RLE"
+    },
+    {
+     "asset": "Body_Interceptor",
+     "name": "Ripper"
+    },
+    {
+     "asset": "body_kusanagi_t1",
+     "name": "Ronin"
+    },
+    {
+     "asset": "body_kusanagi_t2",
+     "name": "Ronin G1"
+    },
+    {
+     "asset": "body_kusanagi_t3",
+     "name": "Ronin GXT"
+    },
+    {
+     "asset": "body_ghost",
+     "name": "Scorpion"
+    },
+    {
+     "asset": "body_raddish_tier1",
+     "name": "Tyranno"
+    },
+    {
+     "asset": "body_raddish_tier2",
+     "name": "Tyranno GXT"
+    },
+    {
+     "asset": "body_levain",
+     "name": "Werewolf"
+    },
+    {
+     "asset": "body_sportytack",
+     "name": "Zefira"
+    },
+    {
+     "asset": "Body_MuscleCar_Dev",
+     "name": null
+    },
+    {
+     "asset": "body_sudswobbly",
+     "name": null
+    }
+   ]
+  },
+  {
+   "type": "Plank",
+   "preset": "HandlingPresets.Presets.Plank",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_Plank",
+   "bodySetup": "HandlingPresets.Physics.Physics_Plank.RB_BodySetup_0",
+   "rocketsimConfig": "CAR_CONFIG_PLANK",
+   "gameConfig": "CAR_CONFIG_GAME_PLANK",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     128.8197784423828,
+     84.67036437988281,
+     29.39440155029297
+    ],
+    "boxOffset": [
+     9.00857162475586,
+     0.0,
+     12.094200134277344
+    ],
+    "front": {
+     "radius": 12.5,
+     "rest": [
+      49.970001220703125,
+      27.799903869628906,
+      -7.829999923706055
+     ],
+     "width": 16.0,
+     "fromClassDefault": [
+      "WheelRadius"
+     ]
+    },
+    "back": {
+     "radius": 17.0,
+     "rest": [
+      -35.43000030517578,
+      20.280004501342773,
+      -3.8299999237060547
+     ],
+     "width": 22.0,
+     "fromClassDefault": []
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     131.3197784423828,
+     87.17036437988281,
+     31.89440155029297
+    ],
+    "hitboxPosOffset": [
+     9.00857162475586,
+     0.0,
+     12.094200134277344
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 31.9242000579834,
+     "connectionPointOffset": [
+      49.970001220703125,
+      27.799903869628906,
+      12.094200134277344
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 17.0,
+     "suspensionRestLength": 27.9242000579834,
+     "connectionPointOffset": [
+      -35.43000030517578,
+      20.280004501342773,
+      12.094200134277344
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.3131977319717407,
+     0.8717036247253418,
+     0.3189440071582794
+    ],
+    "implicitHalfExtents": [
+     1.2813032865524292,
+     0.839809238910675,
+     0.2870495915412903
+    ],
+    "margin": 0.03189440071582794,
+    "outerSize": [
+     131.319773,
+     87.170362,
+     31.894398
+    ],
+    "childOffset": [
+     0.1801714301109314,
+     0.0,
+     0.2418839931488037
+    ],
+    "frontWheels": {
+     "radius": 0.25,
+     "restLength": 0.3984839916229248,
+     "connectionPoint": [
+      0.9994000196456909,
+      0.5559980869293213,
+      0.2418839931488037
+     ]
+    },
+    "backWheels": {
+     "radius": 0.3400000035762787,
+     "restLength": 0.31848400831222534,
+     "connectionPoint": [
+      -0.7085999846458435,
+      0.40560007095336914,
+      0.2418839931488037
+     ]
+    },
+    "localInertia": [
+     51.695548,
+     109.572813,
+     149.06133
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     131.32000732421875,
+     87.17040252685547,
+     31.894399642944336
+    ],
+    "hitboxPosOffset": [
+     9.008569717407227,
+     0.0,
+     12.094200134277344
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 31.9242000579834,
+     "connectionPointOffset": [
+      49.970001220703125,
+      27.799999237060547,
+      12.094200134277344
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 17.0,
+     "suspensionRestLength": 27.9242000579834,
+     "connectionPointOffset": [
+      -35.43000030517578,
+      20.280000686645508,
+      12.094200134277344
+     ]
+    },
+    "bulletOuterSize": [
+     130.509448,
+     86.359835,
+     31.083837
+    ],
+    "localInertia": [
+     50.545356,
+     107.993526,
+     146.944422
+    ]
+   },
+   "differences": [
+    {
+     "field": "collisionBox.x",
+     "game": 131.319773,
+     "rocketsim": 130.509448,
+     "difference": -0.810325
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 87.170362,
+     "rocketsim": 86.359835,
+     "difference": -0.810527
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 31.894398,
+     "rocketsim": 31.083837,
+     "difference": -0.810561
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_enspier_tier1",
+     "name": "Artemis"
+    },
+    {
+     "asset": "body_enspier_tier2",
+     "name": "Artemis G1"
+    },
+    {
+     "asset": "body_enspier_Tier3",
+     "name": "Artemis GXT"
+    },
+    {
+     "asset": "body_ten",
+     "name": "Bugatti Centodieci"
+    },
+    {
+     "asset": "body_pumpernickel",
+     "name": "Centio"
+    },
+    {
+     "asset": "body_fracture",
+     "name": "Formula 1 2021"
+    },
+    {
+     "asset": "body_cured",
+     "name": "Formula 1 2022"
+    },
+    {
+     "asset": "body_flatbread",
+     "name": "Mantis"
+    },
+    {
+     "asset": "Body_Orion",
+     "name": "Paladin"
+    },
+    {
+     "asset": "body_chip",
+     "name": "Sentinel"
+    },
+    {
+     "asset": "body_scallop",
+     "name": "Twin Mill{TM} III"
+    }
+   ]
+  },
+  {
+   "type": "Breakout",
+   "preset": "HandlingPresets.Presets.LongCar",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_LongCar",
+   "bodySetup": "HandlingPresets.Physics.Physics_LongCar.RB_BodySetup_0",
+   "rocketsimConfig": "CAR_CONFIG_BREAKOUT",
+   "gameConfig": "CAR_CONFIG_GAME_BREAKOUT",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     131.4923553466797,
+     80.52100372314453,
+     30.299999237060547
+    ],
+    "boxOffset": [
+     12.5,
+     0.0,
+     11.75
+    ],
+    "front": {
+     "radius": 13.5,
+     "rest": [
+      51.5,
+      26.670000076293945,
+      -5.949999809265137
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 15.0,
+     "rest": [
+      -35.75,
+      35.0,
+      -5.909999847412109
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     133.9923553466797,
+     83.02100372314453,
+     32.79999923706055
+    ],
+    "hitboxPosOffset": [
+     12.5,
+     0.0,
+     11.75
+    ],
+    "frontWheels": {
+     "wheelRadius": 13.5,
+     "suspensionRestLength": 29.700000762939453,
+     "connectionPointOffset": [
+      51.5,
+      26.670000076293945,
+      11.75
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 29.65999984741211,
+     "connectionPointOffset": [
+      -35.75,
+      35.0,
+      11.75
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.3399235010147095,
+     0.8302099704742432,
+     0.3279999792575836
+    ],
+    "implicitHalfExtents": [
+     1.3071235418319702,
+     0.7974099516868591,
+     0.295199990272522
+    ],
+    "margin": 0.03280000016093254,
+    "outerSize": [
+     133.99235,
+     83.020997,
+     32.799998
+    ],
+    "childOffset": [
+     0.25,
+     0.0,
+     0.23499999940395355
+    ],
+    "frontWheels": {
+     "radius": 0.26999998092651367,
+     "restLength": 0.3540000021457672,
+     "connectionPoint": [
+      1.0299999713897705,
+      0.5333999991416931,
+      0.23499999940395355
+     ]
+    },
+    "backWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.3531999886035919,
+     "connectionPoint": [
+      -0.7149999737739563,
+      0.699999988079071,
+      0.23499999940395355
+     ]
+    },
+    "localInertia": [
+     47.809955,
+     114.178738,
+     149.078615
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     133.99200439453125,
+     83.02100372314453,
+     32.79999923706055
+    ],
+    "hitboxPosOffset": [
+     12.5,
+     0.0,
+     11.75
+    ],
+    "frontWheels": {
+     "wheelRadius": 13.5,
+     "suspensionRestLength": 29.700000762939453,
+     "connectionPointOffset": [
+      51.5,
+      26.670000076293945,
+      11.75
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 29.666000366210938,
+     "connectionPointOffset": [
+      -35.75,
+      35.0,
+      11.75
+     ]
+    },
+    "bulletOuterSize": [
+     133.272004,
+     82.301003,
+     32.079998
+    ],
+    "localInertia": [
+     46.815488,
+     112.74332,
+     147.209293
+    ]
+   },
+   "differences": [
+    {
+     "field": "backWheels.suspensionRestLength",
+     "game": 29.66,
+     "rocketsim": 29.666,
+     "difference": 0.006001
+    },
+    {
+     "field": "collisionBox.x",
+     "game": 133.99235,
+     "rocketsim": 133.272004,
+     "difference": -0.720346
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 83.020997,
+     "rocketsim": 82.301003,
+     "difference": -0.719994
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 32.799998,
+     "rocketsim": 32.079998,
+     "difference": -0.72
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_smoke",
+     "name": "1966 Cadillac DeVille"
+    },
+    {
+     "asset": "body_aa",
+     "name": "Ace"
+    },
+    {
+     "asset": "body_focaccia",
+     "name": "Animus GP"
+    },
+    {
+     "asset": "body_numb",
+     "name": "Aston Martin Valhalla"
+    },
+    {
+     "asset": "body_futura",
+     "name": "Azura"
+    },
+    {
+     "asset": "Body_Force",
+     "name": "Breakout"
+    },
+    {
+     "asset": "Body_CarCar",
+     "name": "Breakout Type-S"
+    },
+    {
+     "asset": "body_crikey",
+     "name": "Breakout X"
+    },
+    {
+     "asset": "body_eagle",
+     "name": "Chevrolet Corvette ZR1"
+    },
+    {
+     "asset": "body_squash",
+     "name": "Cyclone"
+    },
+    {
+     "asset": "body_rebar_tier2",
+     "name": "Diesel"
+    },
+    {
+     "asset": "body_beak_tier1",
+     "name": "Emperor"
+    },
+    {
+     "asset": "body_beak_tier2",
+     "name": "Emperor II"
+    },
+    {
+     "asset": "body_beak_tier2_ice",
+     "name": "Emperor II: Frozen"
+    },
+    {
+     "asset": "body_beak_tier2_fire",
+     "name": "Emperor II: Scorched"
+    },
+    {
+     "asset": "body_pete",
+     "name": "Fast & Furious Mazda RX-7"
+    },
+    {
+     "asset": "body_garage",
+     "name": "Ferrari F40"
+    },
+    {
+     "asset": "body_thrice",
+     "name": "Fuse"
+    },
+    {
+     "asset": "body_spike",
+     "name": "Havoc"
+    },
+    {
+     "asset": "body_turtlemodem",
+     "name": "Hyundai Ioniq 6"
+    },
+    {
+     "asset": "body_mitty",
+     "name": "Komodo"
+    },
+    {
+     "asset": "body_keanu",
+     "name": "Mako"
+    },
+    {
+     "asset": "body_ran",
+     "name": "McLaren 765LT"
+    },
+    {
+     "asset": "body_bullet",
+     "name": "McLaren Senna"
+    },
+    {
+     "asset": "body_slick",
+     "name": "Megastar"
+    },
+    {
+     "asset": "body_norton",
+     "name": "Nexus"
+    },
+    {
+     "asset": "Body_Norton_Tier2",
+     "name": "Nexus SC"
+    },
+    {
+     "asset": "body_safari",
+     "name": "Pareto 5S"
+    },
+    {
+     "asset": "body_manual",
+     "name": "Pontiac Firebird"
+    },
+    {
+     "asset": "body_bawu",
+     "name": "Porsche 918 Spyder"
+    },
+    {
+     "asset": "body_seba",
+     "name": "Quadra Turbo-R"
+    },
+    {
+     "asset": "body_jinn",
+     "name": "Redline"
+    },
+    {
+     "asset": "body_zuse",
+     "name": "Revolver"
+    },
+    {
+     "asset": "body_ryzat2",
+     "name": "Ryza T60"
+    },
+    {
+     "asset": "body_wheatbread",
+     "name": "Samurai"
+    },
+    {
+     "asset": "body_hero",
+     "name": "The Incredibile"
+    },
+    {
+     "asset": "body_whiplash",
+     "name": "Whiplash"
+    },
+    {
+     "asset": "body2_beak_tier2",
+     "name": null
+    },
+    {
+     "asset": "Body_Beak_MATID",
+     "name": null
+    },
+    {
+     "asset": "body_beak_tier2_TGlass",
+     "name": null
+    }
+   ]
+  },
+  {
+   "type": "Hybrid",
+   "preset": "HandlingPresets.Presets.Hybrid",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_Hybrid",
+   "bodySetup": "HandlingPresets.Physics.Physics_Hybrid.RB_BodySetup_1",
+   "rocketsimConfig": "CAR_CONFIG_HYBRID",
+   "gameConfig": "CAR_CONFIG_GAME_HYBRID",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     127.0191879272461,
+     82.1878662109375,
+     34.15907287597656
+    ],
+    "boxOffset": [
+     13.875659942626953,
+     0.0,
+     20.754987716674805
+    ],
+    "front": {
+     "radius": 12.5,
+     "rest": [
+      51.25,
+      25.899999618530273,
+      -6.0
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "LocalRestPosition",
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 15.0,
+     "rest": [
+      -34.0,
+      29.5,
+      -4.300000190734863
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     129.51919555664062,
+     84.6878662109375,
+     36.65907287597656
+    ],
+    "hitboxPosOffset": [
+     13.875659942626953,
+     0.0,
+     20.754987716674805
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 38.75498962402344,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      20.754987716674805
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 37.054988861083984,
+     "connectionPointOffset": [
+      -34.0,
+      29.5,
+      20.754987716674805
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.2951918840408325,
+     0.8468786478042603,
+     0.3665907084941864
+    ],
+    "implicitHalfExtents": [
+     1.2585327625274658,
+     0.8102195858955383,
+     0.3299316465854645
+    ],
+    "margin": 0.03665907308459282,
+    "outerSize": [
+     129.519188,
+     84.687865,
+     36.659071
+    ],
+    "childOffset": [
+     0.27751320600509644,
+     0.0,
+     0.41509974002838135
+    ],
+    "frontWheels": {
+     "radius": 0.25,
+     "restLength": 0.5350997447967529,
+     "connectionPoint": [
+      1.024999976158142,
+      0.5180000066757202,
+      0.41509974002838135
+     ]
+    },
+    "backWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.5010997653007507,
+     "connectionPoint": [
+      -0.6800000071525574,
+      0.5899999737739563,
+      0.41509974002838135
+     ]
+    },
+    "localInertia": [
+     51.095531,
+     108.714646,
+     143.683528
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     129.5189971923828,
+     84.68789672851562,
+     36.65909957885742
+    ],
+    "hitboxPosOffset": [
+     13.875699996948242,
+     0.0,
+     20.7549991607666
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 38.755001068115234,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      20.7549991607666
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 37.05500030517578,
+     "connectionPointOffset": [
+      -34.0,
+      29.5,
+      20.7549991607666
+     ]
+    },
+    "bulletOuterSize": [
+     129.184914,
+     84.353805,
+     36.325008
+    ],
+    "localInertia": [
+     50.610423,
+     108.049489,
+     142.825838
+    ]
+   },
+   "differences": [
+    {
+     "field": "collisionBox.x",
+     "game": 129.519188,
+     "rocketsim": 129.184914,
+     "difference": -0.334274
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 84.687865,
+     "rocketsim": 84.353805,
+     "difference": -0.33406
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 36.659071,
+     "rocketsim": 36.325008,
+     "difference": -0.334063
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_spartan",
+     "name": "Beskar"
+    },
+    {
+     "asset": "body_endo",
+     "name": "Endo"
+    },
+    {
+     "asset": "Body_NeoBike",
+     "name": "Esper"
+    },
+    {
+     "asset": "body_Melonpan",
+     "name": "Fast & Furious Nissan Skyline"
+    },
+    {
+     "asset": "body_fuego",
+     "name": "Fast & Furious Pontiac Fiero"
+    },
+    {
+     "asset": "body_wedding",
+     "name": "Hearse"
+    },
+    {
+     "asset": "body_peach",
+     "name": "Insidio"
+    },
+    {
+     "asset": "body_Sourdough",
+     "name": "Jäger 619"
+    },
+    {
+     "asset": "body_wurst",
+     "name": "Lamborghini Urus SE"
+    },
+    {
+     "asset": "body_retro",
+     "name": "Nimbus"
+    },
+    {
+     "asset": "body_seasalt_t1",
+     "name": "Nissan Silvia"
+    },
+    {
+     "asset": "body_seasalt_t2",
+     "name": "Nissan Silvia RLE"
+    },
+    {
+     "asset": "body_nerd",
+     "name": "Nissan Skyline GT-R (R32)"
+    },
+    {
+     "asset": "body_skunkz",
+     "name": "Primo"
+    },
+    {
+     "asset": "body_unicorn_tier1",
+     "name": "R3MX"
+    },
+    {
+     "asset": "body_unicorn_tier2",
+     "name": "R3MX GXT"
+    },
+    {
+     "asset": "body_rio",
+     "name": "Ram 1500 RHO"
+    },
+    {
+     "asset": "body_sheepbolt",
+     "name": "Rivian R1S"
+    },
+    {
+     "asset": "body_future",
+     "name": "Tesla Cybertruck"
+    },
+    {
+     "asset": "body_brick",
+     "name": "Tygris"
+    },
+    {
+     "asset": "Body_Venom",
+     "name": "Venom"
+    },
+    {
+     "asset": "body_pickle",
+     "name": "Void Burn"
+    },
+    {
+     "asset": "Body_Torch",
+     "name": "X-Devil"
+    },
+    {
+     "asset": "Body_Torch2",
+     "name": "X-Devil Mk2"
+    }
+   ]
+  },
+  {
+   "type": "Merc",
+   "preset": "HandlingPresets.Presets.Merc",
+   "package": "Startup.upk",
+   "physicsAsset": "HandlingPresets.Physics.Physics_Merc",
+   "bodySetup": "HandlingPresets.Physics.Physics_Merc.RB_BodySetup_1",
+   "rocketsimConfig": "CAR_CONFIG_MERC",
+   "gameConfig": "CAR_CONFIG_GAME_MERC",
+   "threeWheels": false,
+   "asset": {
+    "box": [
+     120.72023010253906,
+     76.71031188964844,
+     41.65907287597656
+    ],
+    "boxOffset": [
+     11.375659942626953,
+     0.0,
+     21.504987716674805
+    ],
+    "front": {
+     "radius": 15.0,
+     "rest": [
+      51.25,
+      25.899999618530273,
+      -6.0
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "LocalRestPosition",
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 15.0,
+     "rest": [
+      -33.75,
+      29.5,
+      -5.599999904632568
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     123.22023010253906,
+     79.21031188964844,
+     44.15907287597656
+    ],
+    "hitboxPosOffset": [
+     11.375659942626953,
+     0.0,
+     21.504987716674805
+    ],
+    "frontWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 39.50498962402344,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      21.504987716674805
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 39.10498809814453,
+     "connectionPointOffset": [
+      -33.75,
+      29.5,
+      21.504987716674805
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.2322022914886475,
+     0.7921030521392822,
+     0.44159072637557983
+    ],
+    "implicitHalfExtents": [
+     1.1922023296356201,
+     0.7521030306816101,
+     0.4015907347202301
+    ],
+    "margin": 0.03999999910593033,
+    "outerSize": [
+     123.220229,
+     79.210305,
+     44.159073
+    ],
+    "childOffset": [
+     0.22751319408416748,
+     0.0,
+     0.430099755525589
+    ],
+    "frontWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.5500997304916382,
+     "connectionPoint": [
+      1.024999976158142,
+      0.5180000066757202,
+      0.430099755525589
+     ]
+    },
+    "backWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.5420997738838196,
+     "connectionPoint": [
+      -0.675000011920929,
+      0.5899999737739563,
+      0.430099755525589
+     ]
+    },
+    "localInertia": [
+     49.345777,
+     102.799491,
+     128.744984
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     123.22000122070312,
+     79.21029663085938,
+     44.15909957885742
+    ],
+    "hitboxPosOffset": [
+     11.375699996948242,
+     0.0,
+     21.5049991607666
+    ],
+    "frontWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 39.505001068115234,
+     "connectionPointOffset": [
+      51.25,
+      25.899999618530273,
+      21.5049991607666
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 39.10499954223633,
+     "connectionPointOffset": [
+      -33.75,
+      29.5,
+      21.5049991607666
+     ]
+    },
+    "bulletOuterSize": [
+     123.220003,
+     79.210293,
+     44.159099
+    ],
+    "localInertia": [
+     49.34578,
+     102.799171,
+     128.744638
+    ]
+   },
+   "differences": [],
+   "bodies": [
+    {
+     "asset": "body_bb",
+     "name": "Battle Bus"
+    },
+    {
+     "asset": "body_moonflax_suv",
+     "name": "Behemoth"
+    },
+    {
+     "asset": "body_galaxy",
+     "name": "Chevrolet Astro"
+    },
+    {
+     "asset": "body_lawrence",
+     "name": "Defender D7X-R"
+    },
+    {
+     "asset": "body_fbrn",
+     "name": "Ford Bronco Raptor RLE"
+    },
+    {
+     "asset": "body_mudpie",
+     "name": "Jeep Wrangler Rubicon"
+    },
+    {
+     "asset": "Body_Vanquish",
+     "name": "Merc"
+    },
+    {
+     "asset": "body_Maui",
+     "name": "Nomad"
+    },
+    {
+     "asset": "body_Maui_t2",
+     "name": "Nomad GXT"
+    },
+    {
+     "asset": "body_greenclaw",
+     "name": "Pizza Planet Delivery Truck"
+    },
+    {
+     "asset": "body_legs",
+     "name": "Recoil AV"
+    },
+    {
+     "asset": "body_lime",
+     "name": "Stampede"
+    },
+    {
+     "asset": "body_banjo",
+     "name": "The Mystery Machine"
+    },
+    {
+     "asset": "body_frog",
+     "name": "Turtle Van"
+    }
+   ]
+  },
+  {
+   "type": "Psyclops",
+   "preset": "body_tritip.Body_Tritip_Handling",
+   "package": "body_tritip_SF.upk",
+   "physicsAsset": "body_tritip.Body_Tritip_Physics",
+   "bodySetup": "body_tritip.Body_Tritip_Physics.RB_BodySetup_1",
+   "rocketsimConfig": "CAR_CONFIG_PSYCLOPS",
+   "gameConfig": "CAR_CONFIG_GAME_PSYCLOPS",
+   "threeWheels": true,
+   "asset": {
+    "box": [
+     118.00737762451172,
+     84.19940948486328,
+     36.15907287597656
+    ],
+    "boxOffset": [
+     13.875659942626953,
+     0.0,
+     15.004989624023438
+    ],
+    "front": {
+     "radius": 12.5,
+     "rest": [
+      51.25,
+      5.0,
+      -6.0
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    },
+    "back": {
+     "radius": 15.0,
+     "rest": [
+      -34.25,
+      29.5,
+      -4.300000190734863
+     ],
+     "width": 15.0,
+     "fromClassDefault": [
+      "LocalRestPosition",
+      "WheelRadius",
+      "WheelWidth"
+     ]
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     120.50737762451172,
+     86.69940948486328,
+     38.65907287597656
+    ],
+    "hitboxPosOffset": [
+     13.875659942626953,
+     0.0,
+     15.004989624023438
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 33.00498962402344,
+     "connectionPointOffset": [
+      51.25,
+      5.0,
+      15.004989624023438
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 31.304988861083984,
+     "connectionPointOffset": [
+      -34.25,
+      29.5,
+      15.004989624023438
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.2050737142562866,
+     0.8669940233230591,
+     0.38659071922302246
+    ],
+    "implicitHalfExtents": [
+     1.1664146184921265,
+     0.8283349275588989,
+     0.3479316532611847
+    ],
+    "margin": 0.038659073412418365,
+    "outerSize": [
+     120.507371,
+     86.699402,
+     38.659072
+    ],
+    "childOffset": [
+     0.27751320600509644,
+     0.0,
+     0.30009979009628296
+    ],
+    "frontWheels": {
+     "radius": 0.25,
+     "restLength": 0.42009979486465454,
+     "connectionPoint": [
+      1.024999976158142,
+      0.09999999403953552,
+      0.30009979009628296
+     ]
+    },
+    "backWheels": {
+     "radius": 0.29999998211860657,
+     "restLength": 0.38609975576400757,
+     "connectionPoint": [
+      -0.6850000023841858,
+      0.5899999737739563,
+      0.30009979009628296
+     ]
+    },
+    "localInertia": [
+     54.067861,
+     96.099302,
+     132.232878
+    ]
+   },
+   "rayStartClamped": false,
+   "rocketsim": {
+    "hitboxSize": [
+     120.64100646972656,
+     86.83340454101562,
+     38.79309844970703
+    ],
+    "hitboxPosOffset": [
+     13.875699996948242,
+     0.0,
+     15.0
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 33.0,
+     "connectionPointOffset": [
+      51.25,
+      5.0,
+      15.0
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 15.0,
+     "suspensionRestLength": 31.299999237060547,
+     "connectionPointOffset": [
+      -33.75,
+      29.5,
+      15.0
+     ]
+    },
+    "bulletOuterSize": [
+     120.520318,
+     86.712712,
+     38.672408
+    ],
+    "localInertia": [
+     54.087898,
+     96.124213,
+     132.265448
+    ]
+   },
+   "differences": [
+    {
+     "field": "hitboxSize.x",
+     "game": 120.507378,
+     "rocketsim": 120.641006,
+     "difference": 0.133629
+    },
+    {
+     "field": "hitboxSize.y",
+     "game": 86.699409,
+     "rocketsim": 86.833405,
+     "difference": 0.133995
+    },
+    {
+     "field": "hitboxSize.z",
+     "game": 38.659073,
+     "rocketsim": 38.793098,
+     "difference": 0.134026
+    },
+    {
+     "field": "hitboxPosOffset.z",
+     "game": 15.00499,
+     "rocketsim": 15.0,
+     "difference": -0.00499
+    },
+    {
+     "field": "frontWheels.suspensionRestLength",
+     "game": 33.00499,
+     "rocketsim": 33.0,
+     "difference": -0.00499
+    },
+    {
+     "field": "frontWheels.connectionPointOffset.z",
+     "game": 15.00499,
+     "rocketsim": 15.0,
+     "difference": -0.00499
+    },
+    {
+     "field": "backWheels.suspensionRestLength",
+     "game": 31.304989,
+     "rocketsim": 31.299999,
+     "difference": -0.00499
+    },
+    {
+     "field": "backWheels.connectionPointOffset.x",
+     "game": -34.25,
+     "rocketsim": -33.75,
+     "difference": 0.5
+    },
+    {
+     "field": "backWheels.connectionPointOffset.z",
+     "game": 15.00499,
+     "rocketsim": 15.0,
+     "difference": -0.00499
+    },
+    {
+     "field": "collisionBox.x",
+     "game": 120.507371,
+     "rocketsim": 120.520318,
+     "difference": 0.012947
+    },
+    {
+     "field": "collisionBox.y",
+     "game": 86.699402,
+     "rocketsim": 86.712712,
+     "difference": 0.01331
+    },
+    {
+     "field": "collisionBox.z",
+     "game": 38.659072,
+     "rocketsim": 38.672408,
+     "difference": 0.013336
+    }
+   ],
+   "bodies": [
+    {
+     "asset": "body_tritip",
+     "name": "Psyclops"
+    }
+   ]
+  }
+ ],
+ "sameAsType": [
+  {
+   "asset": "Body_Darkcar",
+   "name": "Batmobile (2016)",
+   "physicsAsset": "Body_Darkcar.Body_Darkcar_Physics",
+   "geometry": {
+    "box": [
+     128.8197784423828,
+     84.67036437988281,
+     29.39440155029297
+    ],
+    "boxOffset": [
+     9.00857162475586,
+     0.0,
+     12.094200134277344
+    ],
+    "front": {
+     "radius": 12.5,
+     "rest": [
+      49.970001220703125,
+      27.799999237060547,
+      -7.829999923706055
+     ],
+     "bone": "FR_Disc_jnt",
+     "bonePosition": [
+      64.972618,
+      37.795277,
+      -7.826639
+     ],
+     "boneOffset": [
+      -15.0,
+      -10.0,
+      0.0
+     ],
+     "width": 16.0
+    },
+    "back": {
+     "radius": 17.0,
+     "rest": [
+      -35.43000030517578,
+      20.280000686645508,
+      -3.8299999237060547
+     ],
+     "bone": "BR_Disc_jnt",
+     "bonePosition": [
+      -50.582054,
+      35.280315,
+      -3.830034
+     ],
+     "boneOffset": [
+      15.150001525878906,
+      -15.0,
+      0.0
+     ],
+     "width": 22.0
+    }
+   },
+   "simulation": {
+    "hitboxSize": [
+     131.3197784423828,
+     87.17036437988281,
+     31.89440155029297
+    ],
+    "hitboxPosOffset": [
+     9.00857162475586,
+     0.0,
+     12.094200134277344
+    ],
+    "frontWheels": {
+     "wheelRadius": 12.5,
+     "suspensionRestLength": 31.9242000579834,
+     "connectionPointOffset": [
+      49.970001220703125,
+      27.799999237060547,
+      12.094200134277344
+     ]
+    },
+    "backWheels": {
+     "wheelRadius": 17.0,
+     "suspensionRestLength": 27.9242000579834,
+     "connectionPointOffset": [
+      -35.43000030517578,
+      20.280000686645508,
+      12.094200134277344
+     ]
+    }
+   },
+   "bullet": {
+    "halfExtents": [
+     1.3131977319717407,
+     0.8717036247253418,
+     0.3189440071582794
+    ],
+    "implicitHalfExtents": [
+     1.2813032865524292,
+     0.839809238910675,
+     0.2870495915412903
+    ],
+    "margin": 0.03189440071582794,
+    "outerSize": [
+     131.319773,
+     87.170362,
+     31.894398
+    ],
+    "childOffset": [
+     0.1801714301109314,
+     0.0,
+     0.2418839931488037
+    ],
+    "frontWheels": {
+     "radius": 0.25,
+     "restLength": 0.3984839916229248,
+     "connectionPoint": [
+      0.9994000196456909,
+      0.5559999942779541,
+      0.2418839931488037
+     ]
+    },
+    "backWheels": {
+     "radius": 0.3400000035762787,
+     "restLength": 0.31848400831222534,
+     "connectionPoint": [
+      -0.7085999846458435,
+      0.40560001134872437,
+      0.2418839931488037
+     ]
+    },
+    "localInertia": [
+     51.695548,
+     109.572813,
+     149.06133
+    ]
+   },
+   "type": "Plank",
+   "differencesFromType": [
+    {
+     "field": "frontWheels.connectionPointOffset.y",
+     "body": 27.799999,
+     "type": 27.799904,
+     "difference": 9.5e-05
+    },
+    {
+     "field": "backWheels.connectionPointOffset.y",
+     "body": 20.280001,
+     "type": 20.280005,
+     "difference": -4e-06
+    }
+   ]
+  }
+ ],
+ "placeholders": [
+  {
+   "asset": "body_genericmystery",
+   "name": "Mystery Item",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_BlackMarket",
+   "name": "Black Market Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_Exotic",
+   "name": "Exotic Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_Import",
+   "name": "Import Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_Rare",
+   "name": "Special Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_Uncommon",
+   "name": "Sport Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_VeryRare",
+   "name": "Deluxe Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_RocketPass_MysteryCertified",
+   "name": "Random Certified Item",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_RocketPass_MysteryPainted",
+   "name": "Random Painted Item",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  },
+  {
+   "asset": "Body_Giftbox_Mystery_Limited",
+   "name": "Luxury Drop",
+   "physicsAsset": "Body_Octane.Body_Octane_Physics"
+  }
+ ],
+ "unusedPresets": [
+  {
+   "preset": "HandlingPresets.Presets.Hybrid_Skunkz",
+   "package": "Startup.upk",
+   "box": [
+    127.0191879272461,
+    82.1878662109375,
+    34.15907287597656
+   ],
+   "boxOffset": [
+    7.375659942626953,
+    0.0,
+    15.004987716674805
+   ],
+   "wheelsAs": "Hybrid",
+   "front": {
+    "radius": 12.5,
+    "rest": [
+     51.25,
+     25.899999618530273,
+     -6.0
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "LocalRestPosition",
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -34.0,
+     29.5,
+     -4.300000190734863
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.LongCar_Pete",
+   "package": "Startup.upk",
+   "box": [
+    131.4923553466797,
+    80.52100372314453,
+    30.299999237060547
+   ],
+   "boxOffset": [
+    9.25,
+    0.0,
+    11.75
+   ],
+   "wheelsAs": "Breakout",
+   "front": {
+    "radius": 13.5,
+    "rest": [
+     51.5,
+     26.670000076293945,
+     -5.949999809265137
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -35.75,
+     35.0,
+     -5.909999847412109
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.LongCar_aa",
+   "package": "Startup.upk",
+   "box": [
+    131.4923553466797,
+    80.52100372314453,
+    30.299999237060547
+   ],
+   "boxOffset": [
+    4.75,
+    0.0,
+    14.5
+   ],
+   "wheelsAs": "Breakout",
+   "front": {
+    "radius": 13.5,
+    "rest": [
+     51.5,
+     26.670000076293945,
+     -5.949999809265137
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -35.75,
+     35.0,
+     -5.909999847412109
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.LongCar_hero",
+   "package": "Startup.upk",
+   "box": [
+    131.4923553466797,
+    80.52100372314453,
+    30.299999237060547
+   ],
+   "boxOffset": [
+    17.5,
+    0.0,
+    11.75
+   ],
+   "wheelsAs": "Breakout",
+   "front": {
+    "radius": 13.5,
+    "rest": [
+     51.5,
+     26.670000076293945,
+     -5.949999809265137
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -35.75,
+     35.0,
+     -5.909999847412109
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.LongCar_smoke",
+   "package": "Startup.upk",
+   "box": [
+    131.4923553466797,
+    80.52100372314453,
+    30.299999237060547
+   ],
+   "boxOffset": [
+    2.25,
+    0.0,
+    11.75
+   ],
+   "wheelsAs": "Breakout",
+   "front": {
+    "radius": 13.5,
+    "rest": [
+     51.5,
+     26.670000076293945,
+     -5.949999809265137
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -35.75,
+     35.0,
+     -5.909999847412109
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.Merc_Tomato",
+   "package": "Startup.upk",
+   "box": [
+    120.72023010253906,
+    76.71031188964844,
+    41.65907287597656
+   ],
+   "boxOffset": [
+    2.125659942626953,
+    0.0,
+    21.504987716674805
+   ],
+   "wheelsAs": "Merc",
+   "front": {
+    "radius": 15.0,
+    "rest": [
+     51.25,
+     25.899999618530273,
+     -6.0
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "LocalRestPosition",
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -33.75,
+     29.5,
+     -5.599999904632568
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.Octane_Skunkz",
+   "package": "Startup.upk",
+   "box": [
+    118.00737762451172,
+    84.19940948486328,
+    36.15907287597656
+   ],
+   "boxOffset": [
+    7.625659942626953,
+    0.0,
+    19.004987716674805
+   ],
+   "wheelsAs": "Octane",
+   "front": {
+    "radius": 12.5,
+    "rest": [
+     51.25,
+     25.899999618530273,
+     -6.0
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "LocalRestPosition",
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -33.75,
+     29.5,
+     -4.300000190734863
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.Pixie",
+   "package": "Startup.upk",
+   "box": [
+    127.9267807006836,
+    83.27995300292969,
+    31.299999237060547
+   ],
+   "boxOffset": [
+    2.25,
+    0.0,
+    15.75
+   ],
+   "wheelsAs": "Dominus",
+   "front": {
+    "radius": 12.0,
+    "rest": [
+     50.29999923706055,
+     31.100000381469727,
+     -6.199999809265137
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 13.5,
+    "rest": [
+     -34.75,
+     33.0,
+     -6.099999904632568
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelWidth"
+    ]
+   }
+  },
+  {
+   "preset": "HandlingPresets.Presets.Plank_Cured",
+   "package": "Startup.upk",
+   "box": [
+    128.8197784423828,
+    84.67036437988281,
+    29.39440155029297
+   ],
+   "boxOffset": [
+    21.50857162475586,
+    0.0,
+    12.094200134277344
+   ],
+   "wheelsAs": "Plank",
+   "front": {
+    "radius": 12.5,
+    "rest": [
+     49.970001220703125,
+     27.799903869628906,
+     -7.829999923706055
+    ],
+    "width": 16.0,
+    "fromClassDefault": [
+     "WheelRadius"
+    ]
+   },
+   "back": {
+    "radius": 17.0,
+    "rest": [
+     -35.43000030517578,
+     20.280004501342773,
+     -3.8299999237060547
+    ],
+    "width": 22.0,
+    "fromClassDefault": []
+   }
+  },
+  {
+   "preset": "body_longboi.Presets.Octane_Lemonade",
+   "package": "Startup.upk",
+   "box": [
+    145.0912322998047,
+    86.20294189453125,
+    40.15907287597656
+   ],
+   "boxOffset": [
+    3.625659942626953,
+    0.0,
+    20.754987716674805
+   ],
+   "wheelsAs": "Octane",
+   "front": {
+    "radius": 12.5,
+    "rest": [
+     51.25,
+     25.899999618530273,
+     -6.0
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "LocalRestPosition",
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   },
+   "back": {
+    "radius": 15.0,
+    "rest": [
+     -33.75,
+     29.5,
+     -4.300000190734863
+    ],
+    "width": 15.0,
+    "fromClassDefault": [
+     "WheelRadius",
+     "WheelWidth"
+    ]
+   }
+  }
+ ],
+ "unreadableBodies": [
+  {
+   "package": "body_bluetorque_SF.upk",
+   "name": "Porsche Cayenne Turbo Electric"
+  },
+  {
+   "package": "body_burnishedraven_SF.upk",
+   "name": "Cadillac CT5-V Blackwing"
+  },
+  {
+   "package": "body_condormotor_SF.upk",
+   "name": "GMC Sierra 2500 AT4X"
+  },
+  {
+   "package": "body_fancyflake_SF.upk",
+   "name": "Dodge Viper GTS-R"
+  },
+  {
+   "package": "body_neptuneshell_SF.upk",
+   "name": "Maserati Stradale"
+  },
+  {
+   "package": "body_opticorange_SF.upk",
+   "name": "Gummi Ship"
+  },
+  {
+   "package": "body_revivalline_SF.upk",
+   "name": "Nissan GT-R Nismo"
+  },
+  {
+   "package": "body_sandscreen_SF.upk",
+   "name": "Jeep Wrangler JK"
+  },
+  {
+   "package": "body_tagtiger_SF.upk",
+   "name": "Chrysler Pacifica"
+  },
+  {
+   "package": "body_trackspice_SF.upk",
+   "name": "Mercedes-Benz 190E Evo II"
+  },
+  {
+   "package": "body_umbragenesis_SF.upk",
+   "name": "Mona Car"
+  }
+ ],
+ "unreadableOtherPackages": 0
+}

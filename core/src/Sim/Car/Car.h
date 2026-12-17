@@ -196,6 +196,7 @@ public:
 	void _FinishPhysicsTick(const MutatorConfig& mutatorConfig);
 
 	void _BulletSetup(GameMode gameMode, class btDynamicsWorld* bulletWorld, const MutatorConfig& mutatorConfig);
+	btVector3 _CalcLocalInertia(float mass, PhysicsRevision revision) const;
 	
 	// For construction by Arena
 	static Car* _AllocateCar() { return new Car(); }

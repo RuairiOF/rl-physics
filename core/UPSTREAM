@@ -3,15 +3,20 @@ Forked from https://github.com/ZealanL/RocketSim at c2baacb8f4b441dd8505e63c2aeb
 Changes against that commit:
 
   src/RLConst.h                         RLConst::Game: values read from the game (data/game-values.json)
-  src/Sim/MutatorConfig/MutatorConfig.* PhysicsRevision (ROCKETSIM, GAME_V1, LATEST) on MutatorConfig;
+  src/Sim/MutatorConfig/MutatorConfig.* PhysicsRevision (ROCKETSIM, GAME_V1, GAME_V2, LATEST) on MutatorConfig;
                                         GAME_V1 uses the game's boost consumption and spawn amount
-  src/Sim/Car/CarConfig/CarConfig.h     airControlSensitivity, steeringSensitivity
+  src/Sim/Car/CarConfig/CarConfig.*     airControlSensitivity, steeringSensitivity; CAR_CONFIG_GAME_* (the
+                                        game's hitbox numbers) and ApplyGameHitbox, used by GAME_V2
   src/Sim/CarControls.h                 airPitchSafety (keyboard)
   src/Sim/Car/Car.h, Car.cpp            GAME_V1 dodge, air control, boost, timers, pitch safety and
                                         steering sensitivity; CarState.timeSinceFlipEnded and
-                                        CarState.hasPitchedOrRolled
-  src/Sim/Arena/Arena.cpp               SetMutatorConfig gave cars the ball mass; now the car mass
+                                        CarState.hasPitchedOrRolled; GAME_V2 hitbox setup (game numbers,
+                                        the game's box margin order, inertia from the compound shape)
+  src/Sim/Arena/Arena.cpp               SetMutatorConfig gave cars the ball mass; now the car mass;
+                                        car inertia through Car::_CalcLocalInertia; GAME_V2 clones keep
+                                        the mutator config
   CMakeLists.txt                        exports the include directory
 
 With PhysicsRevision::ROCKETSIM every change is inert: tests/test_mechanics.py compares the
-printed state of every tick with upstream over 43 scenarios.
+printed state of every tick with upstream over 43 scenarios. GAME_V2 left ROCKETSIM and GAME_V1
+alone: the same test compares both with the harness built before it, on every RocketSim preset.
